@@ -1,6 +1,7 @@
 // frontend/src/utils/api.ts
 
 import type { TStory } from '../types'; // 导入 TStory 类型
+import { API_BASE_URL } from '../api';
 
 export type Story = TStory;
 
@@ -97,7 +98,7 @@ export const askAI = async (
   question: string,
   story: Story
 ): Promise<string> => {
-  const apiUrl = '/api/chat';
+  const apiUrl = `${API_BASE_URL}/api/chat`;
 
   try {
     setLoading(true);

@@ -70,10 +70,15 @@ app.get('/api', (req, res) => {
 app.post(
   '/api/chat',
   asyncHandler(async (req, res) => {
-    const { question, story } = req.body as { question?: unknown; story?: unknown };
+    const { question, story, surface: bodySurface, bottom: bodyBottom } = req.body as {
+      question?: unknown;
+      story?: unknown;
+      surface?: unknown;
+      bottom?: unknown;
+    };
 
     // 验证请求数据
-    if (!question || !story) {
+    if (!question || (!story && !(bodySurface || bodyBottom))) {
       return res.status(400).json({
         error: '缺少必要参数',
         message: '请提供 question 和 story'
@@ -87,9 +92,13 @@ app.post(
     }
 
     const parsedQuestion = String(question);
-    const parsedStory = story as { surface?: unknown; bottom?: unknown };
-    const surface = typeof parsedStory.surface === 'string' ? parsedStory.surface : '';
-    const bottom = typeof parsedStory.bottom === 'string' ? parsedStory.bottom : '';
+    const parsedStory = story as { surface?: unknown; bottom?: unknown } | undefined;
+    const surface =
+      (parsedStory && typeof parsedStory.surface === 'string' ? parsedStory.surface : undefined) ??
+      (typeof bodySurface === 'string' ? bodySurface : '');
+    const bottom =
+      (parsedStory && typeof parsedStory.bottom === 'string' ? parsedStory.bottom : undefined) ??
+      (typeof bodyBottom === 'string' ? bodyBottom : '');
 
     const prompt = `你是严格的海龟汤主持人。
 规则：

@@ -10,10 +10,15 @@ const envBaseUrl =
 export const API_BASE_URL = envBaseUrl ? normalizeBaseUrl(envBaseUrl) : '';
 
 export const chatApi = async (question: string, surface: string, bottom: string) => {
-  const response = await fetch(`${API_BASE_URL}/api/chat`, {
+  const url = API_BASE_URL ? `${API_BASE_URL}/api/chat` : '/api/chat';
+
+  const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ question, surface, bottom }),
   });
+  if (!response.ok) {
+    throw new Error(`API请求失败: ${response.status}`);
+  }
   return response.json();
 };

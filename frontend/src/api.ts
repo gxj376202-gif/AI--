@@ -1,5 +1,13 @@
-// 把下面的地址换成你Render给你的后端地址
-export const API_BASE_URL = 'https://ai-e3ky.onrender.com';
+const normalizeBaseUrl = (value: string) => value.replace(/\/+$/, '');
+
+const envBaseUrl =
+  typeof import.meta !== 'undefined' &&
+  typeof import.meta.env !== 'undefined' &&
+  typeof import.meta.env.VITE_API_BASE_URL === 'string'
+    ? import.meta.env.VITE_API_BASE_URL
+    : '';
+
+export const API_BASE_URL = envBaseUrl ? normalizeBaseUrl(envBaseUrl) : '';
 
 export const chatApi = async (question: string, surface: string, bottom: string) => {
   const response = await fetch(`${API_BASE_URL}/api/chat`, {

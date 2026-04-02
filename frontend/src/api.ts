@@ -1,11 +1,6 @@
 const normalizeBaseUrl = (value: string) => value.replace(/\/+$/, '');
 
-const envBaseUrl =
-  typeof import.meta !== 'undefined' &&
-  typeof import.meta.env !== 'undefined' &&
-  typeof import.meta.env.VITE_API_BASE_URL === 'string'
-    ? import.meta.env.VITE_API_BASE_URL
-    : '';
+const envBaseUrl = 'https://ai-production-47d6.up.railway.app';
 
 export const API_BASE_URL = envBaseUrl ? normalizeBaseUrl(envBaseUrl) : '';
 

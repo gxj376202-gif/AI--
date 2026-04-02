@@ -2,6 +2,9 @@ FROM node:18-alpine
 
 WORKDIR /app 
 
+# 安装 TypeScript 和 ts-node 全局 
+RUN npm install -g typescript ts-node 
+
 COPY package*.json ./ 
 RUN npm ci 
 
